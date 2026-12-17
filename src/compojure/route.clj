@@ -19,11 +19,17 @@
 
   Accepts the following options:
 
-  :root
-  : the root path where the files are stored, defaults to \"public\"
+  :allow-symlinks?
+  : allow symlinks that lead to paths outside the root path (defaults to false)
+
+  :index-files?
+  : look for index.* files in directories (defaults to true)
 
   :mime-types
-  : an optional map of file extensions to mime types"
+  : an optional map of file extensions to mime types
+
+  :root
+  : the root path where the files are stored, defaults to \"public\""
   ([path]
    (files path {}))
   ([path options]
@@ -38,11 +44,18 @@
 
   Accepts the following options:
 
-  :root
-  : the root prefix path of the resources, defaults to \"public\"
+  :allow-symlinks?
+  : allow symlinks that lead to paths outside the root classpath directories
+    (defaults to false)
+
+  :loader
+  : resolve the resource using this class loader
 
   :mime-types
-  : an optional map of file extensions to mime types"
+  : an optional map of file extensions to mime types
+
+  :root
+  : the root prefix path of the resources, defaults to \"public\""
   ([path]
    (resources path {}))
   ([path options]
