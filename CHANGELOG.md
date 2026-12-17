@@ -1,3 +1,11 @@
+## 1.8.0 (2026-12-17)
+
+* Changed `resources` route to not follow symlinks by default
+* Added support for `resource-response` options to `resources` route
+* Updated Medley dependency to 1.10.0
+* Updated Ring dependency to 1.15.6
+* Updated tools.macro dependency to 0.2.2
+
 ## 1.7.2 (2025-09-15)
 
 * Updated Medley dependency to 1.9.0 (see #222)
