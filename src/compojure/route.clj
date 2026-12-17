@@ -47,8 +47,8 @@
    (resources path {}))
   ([path options]
    (GET (add-wildcard path) {{resource-path :*} :route-params}
-     (let [root (:root options "public")]
-       (some-> (resource-response (str root "/" resource-path))
+     (let [options (merge {:root "public"} options)]
+       (some-> (resource-response resource-path options)
                (add-mime-type resource-path options))))))
 
 (defn not-found

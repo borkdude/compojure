@@ -23,12 +23,21 @@
       (is (= (:body @response) "baz")))))
 
 (deftest resources-route
-  (let [route    (route/resources "/foo" {:root "test_files"})
-        response (route (mock/request :get "/foo/test.txt"))]
-    (is (= (:status response) 200))
-    (is (= (slurp (:body response)) "foobar\n"))
-    (is (= (get-in response [:headers "Content-Type"])
-           "text/plain"))))
+  (testing "text file"
+    (let [route    (route/resources "/foo" {:root "test_files"})
+          response (route (mock/request :get "/foo/test.txt"))]
+      (is (= (:status response) 200))
+      (is (= (slurp (:body response)) "foobar\n"))
+      (is (= (get-in response [:headers "Content-Type"])
+             "text/plain"))))
+  (testing "symlinks"
+    (let [route (route/resources "/foo" {:root "test_files"})]
+      (is (nil? (route (mock/request :get "/foo/symlink.md")))))
+    (let [route    (route/resources "/foo" {:root "test_files"
+                                            :allow-symlinks? true})
+          response (route (mock/request :get "/foo/symlink.md"))]
+      (is (= (:status response) 200))
+      (is (= (slurp (:body response)) (slurp "README.md"))))))
 
 (deftest files-route
   (testing "text file"
@@ -44,7 +53,15 @@
       (is (= (:status response) 200))
       (is (= (slurp (:body response)) "<!doctype html><title></title>\n"))
       (is (= (get-in response [:headers "Content-Type"])
-             "text/html")))))
+             "text/html"))))
+  (testing "symlinks"
+    (let [route (route/files "/foo" {:root "test/test_files"})]
+      (is (nil? (route (mock/request :get "/foo/symlink.md")))))
+    (let [route    (route/files "/foo" {:root "test/test_files"
+                                        :allow-symlinks? true})
+          response (route (mock/request :get "/foo/symlink.md"))]
+      (is (= (:status response) 200))
+      (is (= (slurp (:body response)) (slurp "README.md"))))))
 
 (deftest head-method
   (testing "not found"
