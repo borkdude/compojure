@@ -20,8 +20,7 @@ Or to your Leiningen project file:
 
 ## Community
 
-* [Google Group](http://groups.google.com/group/compojure)
-* #compojure on [Freenode](http://freenode.net/) IRC
+* #compojure on [Clojurians Slack](https://clojurians.net/)
 
 ## Usage
 
